@@ -5,6 +5,7 @@ from pages import page_files
 from routes import routes_files
 from UI import UI_files
 from utils import utils_files
+from db import db_files
 from mains import other_files
 
 # Define folder list and file mappings
@@ -14,6 +15,7 @@ files = {
     "routes": routes_files,
     "UI": UI_files,
     "utils": utils_files,
+    "db": db_files,
     "others": other_files,
 }
 
@@ -31,7 +33,7 @@ def create_files(project_name):
             dir_path = create_dirs(project_name, dr)
         for fname, content in file_dict.items():
             if not dr == 'others':
-                file_path = dir_path / f"{fname}.py"
+                file_path = dir_path / f"{fname}.py" # type: ignore
             else:
                 file_path = project_name + '/' + f"{fname.upper()}.py"
             with open(file_path, "w", encoding="utf-8") as fl:
